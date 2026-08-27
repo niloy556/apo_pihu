@@ -5,59 +5,169 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>For Pihu 💗</title>
 <style>
-*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Georgia,serif;background:linear-gradient(135deg,#fff0f5,#f8e8ff,#fff8ef);display:flex;align-items:center;justify-content:center;color:#4b3040;overflow:hidden}
-.card{width:min(92%,560px);padding:42px 28px;text-align:center;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 20px 60px rgba(110,55,90,.18);position:relative;z-index:2}
-h1{font-size:42px;margin:0 0 12px;color:#a83d70}.subtitle{font-size:18px;line-height:1.7}
-button{border:0;border-radius:999px;padding:14px 25px;background:#c94f83;color:white;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(201,79,131,.25);margin-top:18px}
-.hidden{display:none}.message{font-size:18px;line-height:1.9;text-align:left;margin-top:22px}.signature{text-align:center;font-size:21px;color:#a83d70;margin-top:24px}
-.heart{position:fixed;font-size:22px;animation:float 7s linear infinite;opacity:.55;z-index:1}@keyframes float{from{transform:translateY(110vh) rotate(0deg)}to{transform:translateY(-15vh) rotate(360deg)}}
-#final{font-size:25px;color:#a83d70;font-weight:bold;margin-top:24px}
+*{box-sizing:border-box} 
+body{margin:0;min-height:100vh;font-family:Georgia,serif;background:linear-gradient(135deg,#fff0f5,#f8e8ff,#fff8ef);display:flex;align-items:center;justify-content:center;color:#4b3040;overflow-y:auto;position:relative;padding:20px 0}
+.card{width:min(92%,560px);padding:30px 24px;text-align:center;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 20px 60px rgba(110,55,90,.18);position:relative;z-index:2;margin:auto}
+h1{font-size:36px;margin:0 0 8px;color:#a83d70}
+.subtitle{font-size:16px;line-height:1.5}
+button{border:0;border-radius:999px;padding:12px 22px;background:#c94f83;color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(201,79,131,.25);margin-top:16px}
+.hidden{display:none}
+.message{font-size:17px;line-height:1.6;text-align:center;margin-top:16px}
+.pulse-heart{display:inline-block;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+/* Countdown indicator */
+.timer-text{font-size:13px;color:#a83d70;margin-top:16px;opacity:0.8;font-style:italic}
+
+/* Animated romantic background */
+body::before,body::after{content:"";position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.38;z-index:0;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+body::before{background:radial-gradient(circle,rgba(255,105,180,.65),transparent 68%);top:-25vmax;left:-18vmax}
+body::after{background:radial-gradient(circle,rgba(180,130,255,.6),transparent 68%);bottom:-28vmax;right:-20vmax;animation-delay:-8s}
+@keyframes drift{0%{transform:translate(-2vw,-2vh) scale(1)}50%{transform:translate(12vw,8vh) scale(1.18)}100%{transform:translate(-5vw,15vh) scale(.95)}}
+.bg-heart{position:fixed;bottom:-10vh;z-index:0;pointer-events:none;opacity:.22;animation:bgFloat linear infinite}
+@keyframes bgFloat{from{transform:translateY(0) rotate(0deg) scale(.7)}to{transform:translateY(-125vh) rotate(360deg) scale(1.25);opacity:0}}
+.sparkle{position:fixed;z-index:0;pointer-events:none;animation:twinkle 2.2s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:.95;transform:scale(1.4) rotate(180deg)}}
+
+/* Background floating elements */
+.love-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.love-bg span{position:absolute;bottom:-12vh;animation:rise linear infinite;filter:drop-shadow(0 0 8px rgba(255,80,140,.35));}
+@keyframes rise{0%{transform:translateY(0) translateX(0) rotate(0deg) scale(.7);opacity:0}8%{opacity:.8}50%{opacity:.65}100%{transform:translateY(-125vh) translateX(var(--drift)) rotate(360deg) scale(1.35);opacity:0}}
+.card{animation:cardGlow 4s ease-in-out infinite alternate}@keyframes cardGlow{from{box-shadow:0 20px 60px rgba(110,55,90,.18)}to{box-shadow:0 25px 80px rgba(220,70,140,.32),0 0 35px rgba(255,170,210,.4)}}
 </style>
 </head>
 <body>
+<div class="love-bg" id="loveBg"></div>
+
 <div class="card">
-  <div id="intro">
-    <div style="font-size:52px">💗</div>
+  <!-- Page 1: Intro -->
+  <div id="page1">
+    <div style="font-size:48px">💗</div>
     <h1>For Pihu</h1>
     <div class="subtitle">I made a little something for you.<br>Just open it when you're ready…</div>
-    <button onclick="openLetter()">Open my heart 💌</button>
+    <button onclick="goToPage(2)">Open my heart 💌</button>
   </div>
 
-  <div id="letter" class="hidden">
-    <div style="font-size:48px">🥺💗</div>
-    <h1>I'm Sorry, Pihu</h1>
+  <!-- Page 2 -->
+  <div id="page2" class="hidden">
+    <div style="font-size:40px" class="pulse-heart">🥺💗</div>
     <div class="message">
-      I know something I did may have made you feel uncomfortable or hurt, and I'm genuinely sorry for that.
-      <br><br>
-      I just wanted to show that I teach a female student. I tried to stay honest with you. 😔<br><br>
-But I could never have thought that this would hurt you so much. 😔<br><br>
-From next time, every sweet thing will be yours. 🥰<br><br>
-<b>Promise. 💗</b>
-      <br><br>
       I should have been more thoughtful about how my actions could look and how they might make the person I care about feel.
-      <br><br>
-      You mean a lot to me, Pihu. I don't want a small misunderstanding to create a distance between us.
-      <br><br>
+    </div>
+    <div class="timer-text">Next note in <span id="count2">10</span>s...</div>
+    <button onclick="goToPage(3)">Next ✨</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div id="page3" class="hidden">
+    <div style="font-size:40px" class="pulse-heart">😔💗</div>
+    <div class="message">
+      I know something I did may have made you feel uncomfortable or hurt, and I'm genuinely sorry for that. 😔<br><br>
+      But I could never have thought that this would hurt you so much. 😔<br><br>
+      From next time, every sweet thing will be yours. 🥰<br><br>
+      <b>Promise. 💗</b>
+    </div>
+    <div class="timer-text">Next note in <span id="count3">10</span>s...</div>
+    <button onclick="goToPage(4)">Next ✨</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div id="page4" class="hidden">
+    <div style="font-size:40px" class="pulse-heart">❤️</div>
+    <div class="message">
+      You mean a lot to me, Pihu. I don't want a small misunderstanding to create a distance between us.<br><br>
       So, from my heart: <b>I'm sorry. ❤️</b>
     </div>
-    <button onclick="forgive()">One more thing… ✨</button>
-    <div id="final" class="hidden">Can I have a little forgiveness? 🥹💗<br><span style="font-size:17px;font-weight:normal">No pressure. Just a tiny smile would make me happy.</span></div>
-    <div class="signature">— With love, always 💕</div>
+    <div class="timer-text">Final note in <span id="count4">10</span>s...</div>
+    <button onclick="goToPage(5)">Next ✨</button>
+  </div>
+
+  <!-- Page 5: Final Page -->
+  <div id="page5" class="hidden">
+    <div style="font-size:48px" class="pulse-heart">💖✨</div>
+    <h1>Always Yours</h1>
+    <div class="message">
+      Thank you for taking the time to read this. 🌸<br><br>
+      Someone loves to see your smile. 💗<br><br>
+      <b>Have a beautiful day, Pihu! 🥰✨</b>
+    </div>
   </div>
 </div>
 
 <script>
-function openLetter(){
- document.getElementById('intro').classList.add('hidden');
- document.getElementById('letter').classList.remove('hidden');
-}
-function forgive(){
- document.getElementById('final').classList.remove('hidden');
- for(let i=0;i<18;i++){
-   const h=document.createElement('div'); h.className='heart'; h.textContent=['💗','💕','💖','🌸'][Math.floor(Math.random()*4)];
-   h.style.left=Math.random()*100+'vw'; h.style.animationDuration=(4+Math.random()*4)+'s'; h.style.animationDelay=Math.random()*1.5+'s';
-   document.body.appendChild(h);
+// Ambient background floating icons
+const bgSymbols=['❤','💗','💕','✨','✦'];
+for(let i=0;i<28;i++){
+ const e=document.createElement('div');
+ if(i<18){
+   e.className='bg-heart'; 
+   e.textContent=bgSymbols[Math.floor(Math.random()*3)]; 
+   e.style.left=Math.random()*100+'vw'; 
+   e.style.fontSize=(14+Math.random()*30)+'px'; 
+   e.style.animationDuration=(9+Math.random()*12)+'s'; 
+   e.style.animationDelay=(-Math.random()*18)+'s';
+ } else {
+   e.className='sparkle'; 
+   e.textContent=bgSymbols[3+Math.floor(Math.random()*2)]; 
+   e.style.left=Math.random()*100+'vw'; 
+   e.style.top=Math.random()*100+'vh'; 
+   e.style.animationDelay=(Math.random()*3)+'s';
  }
+ document.body.appendChild(e);
+}
+
+const loveBg=document.getElementById('loveBg');
+const loveIcons=['❤️','💖','💕','💗','💓','💞','💘','🥰','🌹','✨'];
+for(let i=0;i<60;i++){
+ const e=document.createElement('span');
+ e.textContent=loveIcons[Math.floor(Math.random()*loveIcons.length)];
+ e.style.left=Math.random()*100+'vw';
+ e.style.fontSize=(10+Math.random()*26)+'px';
+ e.style.animationDuration=(5+Math.random()*9)+'s';
+ e.style.animationDelay=(-Math.random()*14)+'s';
+ e.style.setProperty('--drift',(-120+Math.random()*240)+'px');
+ loveBg.appendChild(e);
+}
+
+// Navigation & Auto-Redirect Logic
+let autoRedirectTimeout;
+let countdownInterval;
+
+function goToPage(pageNum) {
+  // Clear any existing active timers
+  if (autoRedirectTimeout) clearTimeout(autoRedirectTimeout);
+  if (countdownInterval) clearInterval(countdownInterval);
+
+  // Hide all pages
+  for (let i = 1; i <= 5; i++) {
+    const page = document.getElementById('page' + i);
+    if (page) {
+      page.classList.add('hidden');
+      page.style.display = 'none';
+    }
+  }
+
+  // Show target page
+  const targetPage = document.getElementById('page' + pageNum);
+  if (targetPage) {
+    targetPage.classList.remove('hidden');
+    targetPage.style.display = 'block';
+  }
+
+  // Handle 10-second auto redirects for pages 2, 3, and 4
+  if (pageNum >= 2 && pageNum <= 4) {
+    let timeLeft = 10;
+    const countSpan = document.getElementById('count' + pageNum);
+    if (countSpan) countSpan.textContent = timeLeft;
+
+    countdownInterval = setInterval(() => {
+      timeLeft--;
+      if (countSpan) countSpan.textContent = timeLeft;
+      if (timeLeft <= 0) clearInterval(countdownInterval);
+    }, 1000);
+
+    autoRedirectTimeout = setTimeout(() => {
+      goToPage(pageNum + 1);
+    }, 10000);
+  }
 }
 </script>
 </body>
