@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>For Pihu 💗</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Georgia,serif;background:linear-gradient(135deg,#fff0f5,#f8e8ff,#fff8ef);display:flex;align-items:center;justify-content:center;color:#4b3040;overflow:hidden}
+.card{width:min(92%,560px);padding:42px 28px;text-align:center;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 20px 60px rgba(110,55,90,.18);position:relative;z-index:2}
+h1{font-size:42px;margin:0 0 12px;color:#a83d70}.subtitle{font-size:18px;line-height:1.7}
+button{border:0;border-radius:999px;padding:14px 25px;background:#c94f83;color:white;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(201,79,131,.25);margin-top:18px}
+.hidden{display:none}.message{font-size:18px;line-height:1.9;text-align:left;margin-top:22px}.signature{text-align:center;font-size:21px;color:#a83d70;margin-top:24px}
+.heart{position:fixed;font-size:22px;animation:float 7s linear infinite;opacity:.55;z-index:1}@keyframes float{from{transform:translateY(110vh) rotate(0deg)}to{transform:translateY(-15vh) rotate(360deg)}}
+#final{font-size:25px;color:#a83d70;font-weight:bold;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="intro">
+    <div style="font-size:52px">💗</div>
+    <h1>For Pihu</h1>
+    <div class="subtitle">I made a little something for you.<br>Just open it when you're ready…</div>
+    <button onclick="openLetter()">Open my heart 💌</button>
+  </div>
+
+  <div id="letter" class="hidden">
+    <div style="font-size:48px">🥺💗</div>
+    <h1>I'm Sorry, Pihu</h1>
+    <div class="message">
+      I know something I did may have made you feel uncomfortable or hurt, and I'm genuinely sorry for that.
+      <br><br>
+      I just wanted to show that I teach a female student. I tried to stay honest with you. 😔<br><br>
+But I could never have thought that this would hurt you so much. 😔<br><br>
+From next time, every sweet thing will be yours. 🥰<br><br>
+<b>Promise. 💗</b>
+      <br><br>
+      I should have been more thoughtful about how my actions could look and how they might make the person I care about feel.
+      <br><br>
+      You mean a lot to me, Pihu. I don't want a small misunderstanding to create a distance between us.
+      <br><br>
+      So, from my heart: <b>I'm sorry. ❤️</b>
+    </div>
+    <button onclick="forgive()">One more thing… ✨</button>
+    <div id="final" class="hidden">Can I have a little forgiveness? 🥹💗<br><span style="font-size:17px;font-weight:normal">No pressure. Just a tiny smile would make me happy.</span></div>
+    <div class="signature">— With love, always 💕</div>
+  </div>
+</div>
+
+<script>
+function openLetter(){
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('letter').classList.remove('hidden');
+}
+function forgive(){
+ document.getElementById('final').classList.remove('hidden');
+ for(let i=0;i<18;i++){
+   const h=document.createElement('div'); h.className='heart'; h.textContent=['💗','💕','💖','🌸'][Math.floor(Math.random()*4)];
+   h.style.left=Math.random()*100+'vw'; h.style.animationDuration=(4+Math.random()*4)+'s'; h.style.animationDelay=Math.random()*1.5+'s';
+   document.body.appendChild(h);
+ }
+}
+</script>
+</body>
+</html>
